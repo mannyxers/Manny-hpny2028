@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2028, Manny xers! 💙🐶🐱</title>
+  <meta name="description" content="มาร่วมแต่งการ์ดอวยพรปีใหม่ HPNY 2028 ให้ Manny xers กันเถอะ!" />
+
+  <!-- Open Graph สำหรับแชร์ลิงก์ให้พี่แชท -->
+  <meta property="og:title" content="Happy New Year 2028, Manny xers! 💙🐶🐱" />
+  <meta property="og:description" content="นับถอยหลังสู่ปีใหม่ 2028 จุดพลุฉลอง และร่วมแต่งการ์ดอวยพรติดบอร์ดให้ Manny xers" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#DCEEFF" />
+
+  <!-- Favicon โทนน้ำเงิน 💙 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23DCEEFF'/%3E%3Cpath d='M32 51C19 51 11 41 11 29c0-6.5 4.8-11 10.6-11 4.2 0 7.9 2.1 10.4 5.3 2.5-3.2 6.2-5.3 10.4-5.3 5.8 0 10.6 4.5 10.6 11 0 12-8 22-21 22z' fill='%232563EB'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts ภาษาไทยแนวน่ารัก: Mali, Itim, Kanit, Mitr -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;500;600&family=Mali:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Canvas สำหรับ Confetti / พลุกระดาษสี -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- พื้นหลัง Gradient โทนน้ำเงินเคลื่อนไหวเบาๆ -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="blob blob-sky"></div>
+    <div class="blob blob-cobalt"></div>
+    <div class="blob blob-ice"></div>
+  </div>
+
+  <!-- ปุ่มมุมขวาบนสำหรับ Copy Link ไปแชร์ให้พี่แชท -->
+  <button
+    type="button"
+    id="copyLinkBtn"
+    class="copy-btn"
+    aria-label="คัดลอกลิงก์หน้านี้"
+    title="คัดลอกลิงก์ชวนพี่แชทมาแต่งการ์ด"
+  >
+    <span class="copy-icon copy-icon-default" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 17H7A5 5 0 0 1 7 7h2"/>
+        <path d="M15 7h2a5 5 0 1 1 0 10h-2"/>
+        <line x1="8" x2="16" y1="12" y2="12"/>
+      </svg>
+    </span>
+    <span class="copy-icon copy-icon-done" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </span>
+    <span class="copy-label">Copy Link</span>
+  </button>
+
+  <!-- Toast แจ้งเตือน -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastText">คัดลอกลิงก์แล้ว!</span>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- ===================================================
+         ส่วนที่ 1: Hero & Interactive Playground
+         =================================================== -->
+    <header class="hero-card fade-in-up" style="--delay: 0ms;">
+      <div class="hero-pill">
+        <span>🎆</span>
+        <span>1 January • HPNY 2028</span>
+        <span>💙</span>
+      </div>
+
+      <!-- กรอบรูปมาสคอต Manny xers -->
+      <div class="hero-avatar-wrap">
+        <img
+          src="IMG_1469.JPG"
+          alt="Manny xers"
+          class="hero-avatar"
+          onerror="this.closest('.hero-avatar-wrap').style.display='none'"
+        />
+      </div>
+
+      <h1 class="hero-title">
+        Manny xers <span class="title-sub">HPNY 2028</span>
+      </h1>
+      <p class="hero-subtitle">มาร่วมจุดพลุฉลองปีใหม่ 2028 และแต่งการ์ดอวยพรให้ Manny xers กันเถอะ! 🐶🐱</p>
+
+      <!-- นับถอยหลังสู่ 1 มกราคม 2028 00:00 น. (เวลาไทย) -->
+      <div class="countdown-box" id="countdownBox" aria-live="polite">
+        <div class="countdown-label" id="countdownLabel">นับถอยหลังสู่ปีใหม่ 2028 (เวลาไทย)</div>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="time-chip">
+            <span class="time-num" id="cdDays">00</span>
+            <span class="time-unit">วัน</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdHours">00</span>
+            <span class="time-unit">ชั่วโมง</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdMinutes">00</span>
+            <span class="time-unit">นาที</span>
+          </div>
+          <div class="time-chip">
+            <span class="time-num" id="cdSeconds">00</span>
+            <span class="time-unit">วินาที</span>
+          </div>
+        </div>
+        <div class="birthday-banner" id="birthdayBanner" hidden>
+          Happy New Year 2028, Manny xers! 🎆💙🐶🐱
+        </div>
+      </div>
+
+      <!-- ปุ่มจุดพลุฉลองปีใหม่ -->
+      <div class="cake-playground">
+        <div class="firework-stage" id="fireworkStage">
+          <div class="year-badge-2028">2028</div>
+          <div class="mascot-pair" aria-hidden="true">
+            <span class="mascot-emoji">🐶</span>
+            <span class="mascot-emoji">💙</span>
+            <span class="mascot-emoji">🐱</span>
+          </div>
+        </div>
+
+        <button type="button" id="fireworkBtn" class="btn-primary cake-btn">
+          <span>🎆</span>
+          <span>จุดพลุฉลอง HPNY 2028!</span>
+        </button>
+        <p class="cake-hint" id="cakeHint">กดปุ่มด้านบนเพื่อโปรยพลุฟ้า-น้ำเงินต้อนรับปี 2028 ✨</p>
+      </div>
+
+      <!-- มาสคอตเดินเล่น / กดทักทายได้ -->
+      <div class="duck-track" aria-label="น้องหมา-น้องแมวเดินเล่น กดทักทายได้">
+        <div class="duck-walker" id="duckWalker">
+          <span class="duck-speech" id="duckSpeech" role="status" aria-live="polite">โฮ่ง! เมี้ยว! HPNY 2028 💙</span>
+          <button type="button" class="duck-btn" id="duckBtn" aria-label="กดเล่นกับน้องหมาและน้องแมว">
+            <span class="walker-duo" aria-hidden="true">🐶🐱</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         ส่วนที่ 2: สตูดิโอตกแต่งการ์ด (Card Decorator)
+         =================================================== -->
+    <section class="studio-section fade-in-up" style="--delay: 120ms;" id="decorator">
+      <div class="section-header">
+        <span class="section-badge">💙 DIY Card Studio</span>
+        <h2 class="section-title">สตูดิโอแต่งการ์ด HPNY 2028</h2>
+        <p class="section-desc">ออกแบบการ์ดโทนน้ำเงิน ลากสติ๊กเกอร์ 🐶🐱💙 วางได้ตามใจ แล้วส่งขึ้นบอร์ดหรือเซฟเป็นรูปได้เลย!</p>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Live Preview Card -->
+        <div class="preview-column">
+          <div class="preview-stage">
+            <div
+              id="cardPreview"
+              class="wish-card card-editor paper-blue washi-blue align-center size-md font-mali"
+            >
+              <!-- เทปวาชิแปะด้านบน -->
+              <div class="washi-tape" id="previewWashi" aria-hidden="true"></div>
+
+              <!-- เนื้อหาข้อความ -->
+              <div class="card-inner">
+                <div class="card-header-mini">🎆 HPNY 2028 • Manny xers</div>
+                <div class="card-message" id="previewMessage">สวัสดีปีใหม่ 2028 นะ Manny xers! ขอให้ปีนี้มีแต่เรื่องดีๆ ปังๆ ยิ้มเยอะๆ ตลอดทั้งปีเลย 💙🐶🐱</div>
+                <div class="card-from">— จาก <span id="previewSender">พี่แชท</span></div>
+              </div>
+
+              <!-- เลเยอร์สำหรับลากวางสติ๊กเกอร์ -->
+              <div class="sticker-layer" id="stickerLayer" aria-label="พื้นที่วางสติ๊กเกอร์"></div>
+            </div>
+          </div>
+
+          <!-- แถบจัดการสติ๊กเกอร์ที่เลือก -->
+          <div class="sticker-actions">
+            <span class="sticker-tip">💡 แตะสติ๊กเกอร์ด้านล่างเพื่อแปะ แล้วลากวางบนการ์ดได้เลย</span>
+            <div class="sticker-btn-row">
+              <button type="button" class="chip-btn" id="rotateStickerBtn" disabled>↻ หมุน</button>
+              <button type="button" class="chip-btn" id="deleteStickerBtn" disabled>✕ ลบชิ้นนี้</button>
+              <button type="button" class="chip-btn chip-danger" id="clearStickersBtn">ล้างสติ๊กเกอร์</button>
+            </div>
+          </div>
+
+          <!-- ปุ่มส่งขึ้นบอร์ด & ดาวน์โหลด PNG -->
+          <div class="preview-cta">
+            <button type="button" id="submitCardBtn" class="btn-primary">
+              <span>ส่งการ์ดขึ้นบอร์ด 💙</span>
+            </button>
+            <button type="button" id="downloadCardBtn" class="btn-secondary">
+              <span>ดาวน์โหลดรูป (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- แผงควบคุมการตกแต่ง -->
+        <div class="controls-column">
+          <!-- ข้อความและชื่อผู้ส่ง -->
+          <div class="control-group">
+            <label class="control-label" for="senderInput">ชื่อผู้ส่ง (ไม่ใส่ก็ได้)</label>
+            <input
+              type="text"
+              id="senderInput"
+              class="text-input"
+              maxlength="32"
+              placeholder="เช่น มินนี่, พี่แชท"
+              value="มินนี่"
+            />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label class="control-label" for="messageInput">คำอวยพร HPNY 2028</label>
+              <span class="char-count"><span id="charCount">0</span>/260</span>
+            </div>
+            <textarea
+              id="messageInput"
+              class="text-area"
+              rows="3"
+              maxlength="260"
+              placeholder="เขียนคำอวยพรปีใหม่ 2028 ให้ Manny xers..."
+            >สวัสดีปีใหม่ 2028 นะ Manny xers! ขอให้ปีนี้มีแต่เรื่องดีๆ ปังๆ ยิ้มเยอะๆ ตลอดทั้งปีเลย 💙🐶🐱</textarea>
+          </div>
+
+          <!-- ลายกระดาษการ์ดโทนน้ำเงิน -->
+          <div class="control-group">
+            <span class="control-label">ลายกระดาษการ์ด</span>
+            <div class="swatch-grid" id="paperOptions">
+              <button type="button" class="paper-btn is-active" data-paper="blue" title="ฟ้าพาสเทล">
+                <span class="paper-swatch paper-blue"></span><span>ฟ้าพาสเทล</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="ice" title="ขาวน้ำแข็ง">
+                <span class="paper-swatch paper-ice"></span><span>ขาวน้ำแข็ง</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="cobalt" title="น้ำเงินหม่น">
+                <span class="paper-swatch paper-cobalt"></span><span>น้ำเงินหม่น</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="periwinkle" title="ฟ้าคราม">
+                <span class="paper-swatch paper-periwinkle"></span><span>ฟ้าคราม</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="gingham" title="ตารางฟ้า Gingham">
+                <span class="paper-swatch paper-gingham"></span><span>Gingham</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="polka" title="จุดน้ำเงิน Polka Dot">
+                <span class="paper-swatch paper-polka"></span><span>Polka Dot</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="notebook" title="สมุดโน้ตมีเส้น">
+                <span class="paper-swatch paper-notebook"></span><span>สมุดโน้ต</span>
+              </button>
+              <button type="button" class="paper-btn" data-paper="navycheck" title="ตารางกรมท่า">
+                <span class="paper-swatch paper-navycheck"></span><span>ตารางกรมท่า</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- เทปวาชิ -->
+          <div class="control-group">
+            <span class="control-label">เทปวาชิ (Washi Tape)</span>
+            <div class="pill-options" id="washiOptions">
+              <button type="button" class="pill-btn is-active" data-washi="blue">ฟ้าลายทาง</button>
+              <button type="button" class="pill-btn" data-washi="cobalt">น้ำเงินจุด</button>
+              <button type="button" class="pill-btn" data-washi="ice">ตารางน้ำแข็ง</button>
+              <button type="button" class="pill-btn" data-washi="silver">เงินฟ้า</button>
+              <button type="button" class="pill-btn" data-washi="none">ไม่แปะเทป</button>
+            </div>
+          </div>
+
+          <!-- ฟอนต์ภาษาไทย -->
+          <div class="control-group">
+            <span class="control-label">ฟอนต์ภาษาไทย</span>
+            <div class="pill-options" id="fontOptions">
+              <button type="button" class="pill-btn is-active font-mali" data-font="mali">Mali</button>
+              <button type="button" class="pill-btn font-itim" data-font="itim">Itim</button>
+              <button type="button" class="pill-btn font-kanit" data-font="kanit">Kanit</button>
+              <button type="button" class="pill-btn font-mitr" data-font="mitr">Mitr</button>
+            </div>
+          </div>
+
+          <!-- สีตัวอักษร + ขนาด + จัดตำแหน่ง -->
+          <div class="control-row">
+            <div class="control-group flex-1">
+              <span class="control-label">สีข้อความ</span>
+              <div class="color-options" id="colorOptions">
+                <button type="button" class="color-dot is-active" data-color="#14284B" style="--c:#14284B" aria-label="กรมท่าเข้ม"></button>
+                <button type="button" class="color-dot" data-color="#1D4ED8" style="--c:#1D4ED8" aria-label="น้ำเงินรอยัล"></button>
+                <button type="button" class="color-dot" data-color="#0369A1" style="--c:#0369A1" aria-label="ฟ้าเข้ม"></button>
+                <button type="button" class="color-dot" data-color="#3730A3" style="--c:#3730A3" aria-label="ครามเข้ม"></button>
+                <button type="button" class="color-dot" data-color="#0F766E" style="--c:#0F766E" aria-label="เขียวน้ำทะเล"></button>
+                <button type="button" class="color-dot" data-color="#334155" style="--c:#334155" aria-label="เทาอมฟ้า"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-row two-col">
+            <div class="control-group">
+              <span class="control-label">จัดตำแหน่ง</span>
+              <div class="pill-options" id="alignOptions">
+                <button type="button" class="pill-btn" data-align="left">ชิดซ้าย</button>
+                <button type="button" class="pill-btn is-active" data-align="center">กึ่งกลาง</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">ขนาดอักษร</span>
+              <div class="pill-options" id="sizeOptions">
+                <button type="button" class="pill-btn" data-size="sm">เล็ก</button>
+                <button type="button" class="pill-btn is-active" data-size="md">กลาง</button>
+                <button type="button" class="pill-btn" data-size="lg">ใหญ่</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ถาดสติ๊กเกอร์ -->
+          <div class="control-group">
+            <span class="control-label">ถาดสติ๊กเกอร์ (แตะเพื่อแปะบนการ์ด)</span>
+            <div class="sticker-tray" id="stickerTray">
+              <button type="button" class="sticker-stamp sticker-stamp-img" data-img="IMG_1469.JPG" data-label="Manny xers" aria-label="สติ๊กเกอร์ Manny xers">
+                <img src="IMG_1469.JPG" alt="Manny xers" />
+              </button>
+              <button type="button" class="sticker-stamp" data-emoji="💙" aria-label="หัวใจสีน้ำเงิน">💙</button>
+              <button type="button" class="sticker-stamp" data-emoji="🐶" aria-label="น้องหมา">🐶</button>
+              <button type="button" class="sticker-stamp" data-emoji="🐱" aria-label="น้องแมว">🐱</button>
+              <button type="button" class="sticker-stamp" data-emoji="🎆" aria-label="พลุ">🎆</button>
+              <button type="button" class="sticker-stamp" data-emoji="✨" aria-label="ประกาย">✨</button>
+              <button type="button" class="sticker-stamp" data-emoji="🎉" aria-label="พลุกระดาษ">🎉</button>
+              <button type="button" class="sticker-stamp" data-emoji="🥂" aria-label="ฉลอง">🥂</button>
+              <button type="button" class="sticker-stamp" data-emoji="💌" aria-label="จดหมาย">💌</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         ส่วนที่ 3: บอร์ดรวมการ์ดอวยพร (Wish Wall)
+         =================================================== -->
+    <section class="wall-section fade-in-up" style="--delay: 200ms;" id="wishWall">
+      <div class="section-header">
+        <div class="wall-top-row">
+          <span class="section-badge">💙 Wish Wall</span>
+          <span class="storage-badge" id="storageBadge">กำลังเชื่อมต่อบอร์ดออนไลน์...</span>
+        </div>
+        <h2 class="section-title">บอร์ดรวมการ์ด HPNY 2028 (<span id="wishCount">0</span> ใบ)</h2>
+        <p class="section-desc">กดส่งรีแอคชันให้การ์ดที่ชอบได้เลย!</p>
+      </div>
+
+      <div class="wish-board" id="wishBoard">
+        <!-- การ์ดจะถูก render ด้วย JavaScript -->
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with 💙🐶🐱 for Manny xers • HPNY 2028</p>
+    </footer>
+  </div>
+
+  <!-- html2canvas สำหรับดาวน์โหลดการ์ดเป็นรูป PNG -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <!-- Firebase Firestore SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
