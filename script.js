@@ -1,8 +1,8 @@
 /* =====================================================================
-   Manny xers — HPNY 2028 Interactive Card Maker & Wish Wall
+   Manny xers — HPNY 2027 Interactive Card Maker & Wish Wall
    ===================================================================== */
 
-const FIRESTORE_COLLECTION = "mannyxers_hpny2028_wishes";
+const FIRESTORE_COLLECTION = "mannyxers_hpny2027_wishes";
 const firebaseConfig = {
   apiKey: "AIzaSyBvVDHO2PvFJXY9JMPB1YQ40kNc2IBXFt0",
   authDomain: "mannyxers-hpny2028.firebaseapp.com",
@@ -31,8 +31,8 @@ if (isFirebaseConfigured && window.firebase && typeof window.firebase.initialize
   }
 }
 
-const STORAGE_KEY = "mannyxers_hpny2028_wishes_v1";
-const REACTED_KEY = "mannyxers_hpny2028_reacted_v1";
+const STORAGE_KEY = "mannyxers_hpny2027_wishes_v1";
+const REACTED_KEY = "mannyxers_hpny2027_reacted_v1";
 
 /* =====================================================================
    Helper: Toast Notification
@@ -168,7 +168,7 @@ function animateConfetti() {
 }
 
 /* =====================================================================
-   Part 1A: Countdown to January 1, 2028 00:00 (Asia/Bangkok UTC+7)
+   Part 1A: Countdown to January 1, 2027 00:00 (Asia/Bangkok UTC+7)
    ===================================================================== */
 const cdDays = document.getElementById("cdDays");
 const cdHours = document.getElementById("cdHours");
@@ -180,12 +180,12 @@ const birthdayBanner = document.getElementById("birthdayBanner");
 
 function updateCountdown() {
   const nowMs = Date.now();
-  const targetMs = Date.parse("2028-01-01T00:00:00+07:00");
+  const targetMs = Date.parse("2027-01-01T00:00:00+07:00");
   const diffMs = targetMs - nowMs;
 
   if (diffMs <= 0) {
     if (countdownGrid) countdownGrid.hidden = true;
-    if (countdownLabel) countdownLabel.textContent = "เข้าสู่ปีใหม่ 2028 แล้ว! 🎆";
+    if (countdownLabel) countdownLabel.textContent = "เข้าสู่ปีใหม่ 2027 แล้ว! 🎆";
     if (birthdayBanner) birthdayBanner.hidden = false;
     return;
   }
@@ -230,21 +230,21 @@ if (fireworkBtn) {
     window.setTimeout(() => launchConfetti(cx - 120, cy - 20, 50), 200);
     window.setTimeout(() => launchConfetti(cx + 120, cy - 20, 50), 340);
 
-    if (cakeHint) cakeHint.textContent = "Happy New Year 2028 ให้ Manny xers ปังๆ ทั้งปี! 💙";
-    showToast("จุดพลุ HPNY 2028 แล้ว! 🎆💙");
+    if (cakeHint) cakeHint.textContent = "Happy New Year 2027 ให้ Manny xers ปังๆ ทั้งปี! 💙";
+    showToast("จุดพลุ HPNY 2027 แล้ว! 🎆💙");
   });
 }
 
 /* =====================================================================
-   Part 1C: Walking / Clickable Dog & Cat
+   Part 1C: Walking / Clickable Dog
    ===================================================================== */
 const duckWalker = document.getElementById("duckWalker");
 const duckBtn = document.getElementById("duckBtn");
 const duckSpeech = document.getElementById("duckSpeech");
 const duckMessages = [
-  "โฮ่ง! เมี้ยว! HPNY 2028 💙",
+  "โฮ่ง! HPNY 2027 💙",
   "ขอให้ Manny xers ปังๆ ทั้งปี!",
-  "ทีมสีน้ำเงินรายงานตัว 🐶🐱",
+  "ทีมสีน้ำเงินรายงานตัว 🐶",
   "สตรีมสนุก คนดูรักเยอะๆ น้า ✨",
   "ส่งหัวใจฟ้าให้รัวๆ 💙"
 ];
@@ -303,8 +303,7 @@ const editorState = {
   stickers: [
     { id: "st-init-1", type: "image", src: "IMG_1469.JPG", label: "Manny xers", x: 16, y: 78, rot: -8 },
     { id: "st-init-2", type: "emoji", emoji: "🐶", x: 15, y: 18, rot: -10 },
-    { id: "st-init-3", type: "emoji", emoji: "🐱", x: 85, y: 82, rot: 12 },
-    { id: "st-init-4", type: "emoji", emoji: "💙", x: 84, y: 20, rot: 8 }
+    { id: "st-init-3", type: "emoji", emoji: "💙", x: 84, y: 20, rot: 8 }
   ]
 };
 let selectedStickerId = null;
@@ -331,7 +330,7 @@ function updateTextPreview() {
   const msg = messageInput ? messageInput.value : "";
   const sender = senderInput ? senderInput.value.trim() : "";
   if (previewMessage) {
-    previewMessage.textContent = msg.trim() ? msg : "พิมพ์คำอวยพรปีใหม่ 2028 ให้ Manny xers ตรงนี้ได้เลย...";
+    previewMessage.textContent = msg.trim() ? msg : "พิมพ์คำอวยพรปีใหม่ 2027 ให้ Manny xers ตรงนี้ได้เลย...";
   }
   if (previewSender) {
     previewSender.textContent = sender || "ไม่ระบุชื่อ";
@@ -538,7 +537,7 @@ if (downloadCardBtn && cardPreview) {
         logging: false
       });
       const link = document.createElement("a");
-      link.download = "mannyxers-hpny2028-wish.png";
+      link.download = "mannyxers-hpny2027-wish.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
       showToast("ดาวน์โหลดการ์ดเป็นรูป PNG แล้ว! 📸", 2200);
@@ -570,7 +569,7 @@ const SAMPLE_WISHES = [
   {
     id: "sample-1",
     sender: "พี่แชท",
-    message: "HPNY 2028 นะ Manny xers! ขอให้ปีนี้มีแต่เรื่องดีๆ ปังๆ ยิ้มเยอะๆ 💙🐶🐱",
+    message: "HPNY 2027 นะ Manny xers! ขอให้ปีนี้มีแต่เรื่องดีๆ ปังๆ ยิ้มเยอะๆ 💙🐶",
     paper: "gingham",
     washi: "cobalt",
     font: "mali",
@@ -580,16 +579,16 @@ const SAMPLE_WISHES = [
     stickers: [
       { type: "emoji", emoji: "🐶", x: 15, y: 18, rot: -12 },
       { type: "emoji", emoji: "💙", x: 85, y: 20, rot: 14 },
-      { type: "emoji", emoji: "🐱", x: 84, y: 82, rot: 8 }
+      { type: "emoji", emoji: "🎆", x: 84, y: 82, rot: 8 }
     ],
-    reactions: { heart: 16, dog: 11, cat: 13 },
+    reactions: { heart: 16, dog: 11, firework: 13 },
     createdAt: Date.now() - 1000 * 60 * 60 * 12,
     tilt: -1.4
   },
   {
     id: "sample-2",
     sender: "แอดมิน",
-    message: "สวัสดีปีใหม่ 2028 ดูแลสุขภาพด้วยนะ อย่าลืมพักผ่อน พวกเราซัพพอร์ตเสมอ 🎆✨",
+    message: "สวัสดีปีใหม่ 2027 ดูแลสุขภาพด้วยนะ อย่าลืมพักผ่อน พวกเราซัพพอร์ตเสมอ 🎆✨",
     paper: "notebook",
     washi: "blue",
     font: "itim",
@@ -600,7 +599,7 @@ const SAMPLE_WISHES = [
       { type: "emoji", emoji: "🎆", x: 85, y: 20, rot: 10 },
       { type: "emoji", emoji: "💙", x: 82, y: 82, rot: -8 }
     ],
-    reactions: { heart: 20, dog: 8, cat: 9 },
+    reactions: { heart: 20, dog: 8, firework: 9 },
     createdAt: Date.now() - 1000 * 60 * 60 * 5,
     tilt: 1.5
   }
@@ -696,7 +695,7 @@ function renderWishWall() {
   const reactionDefs = [
     { key: "heart", emoji: "💙" },
     { key: "dog", emoji: "🐶" },
-    { key: "cat", emoji: "🐱" }
+    { key: "firework", emoji: "🎆" }
   ];
 
   wishes.forEach((wish) => {
@@ -725,7 +724,7 @@ function renderWishWall() {
     inner.className = "card-inner";
     const mini = document.createElement("div");
     mini.className = "card-header-mini";
-    mini.textContent = "🎆 HPNY 2028";
+    mini.textContent = "🎆 HPNY 2027";
     const msg = document.createElement("div");
     msg.className = "card-message";
     msg.style.color = wish.color || "#14284B";
@@ -778,7 +777,7 @@ function renderWishWall() {
 async function handleReaction(wishId, key) {
   const wish = wishes.find((w) => w.id === wishId);
   if (!wish) return;
-  if (!wish.reactions) wish.reactions = { heart: 0, dog: 0, cat: 0 };
+  if (!wish.reactions) wish.reactions = { heart: 0, dog: 0, firework: 0 };
 
   const map = getLocalReactedMap();
   const rKey = `${wishId}:${key}`;
@@ -813,7 +812,7 @@ if (submitCardBtn) {
   submitCardBtn.addEventListener("click", async () => {
     const rawMsg = messageInput ? messageInput.value.trim() : "";
     if (!rawMsg) {
-      showToast("เขียนคำอวยพรปีใหม่ 2028 ก่อนส่งน้า 💙");
+      showToast("เขียนคำอวยพรปีใหม่ 2027 ก่อนส่งน้า 💙");
       if (messageInput) messageInput.focus();
       return;
     }
@@ -834,7 +833,7 @@ if (submitCardBtn) {
         y,
         rot
       })),
-      reactions: { heart: 1, dog: 0, cat: 0 },
+      reactions: { heart: 1, dog: 0, firework: 0 },
       createdAt: Date.now(),
       tilt: Number((-2 + Math.random() * 4).toFixed(2))
     };
