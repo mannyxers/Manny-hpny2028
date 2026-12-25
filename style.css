@@ -1,5 +1,5 @@
 /* =====================================================================
-   Manny xers — HPNY 2028 Card Maker & Wish Wall
+   Manny xers — HPNY 2027 Card Maker & Wish Wall
    Palette: Ice White · Sky Blue · Cobalt Blue · Deep Navy
    ===================================================================== */
 
@@ -417,7 +417,7 @@ body {
   gap: 6px;
 }
 
-.year-badge-2028 {
+.year-badge-2027 {
   font-family: var(--font-ui);
   font-size: clamp(2.1rem, 7vw, 3rem);
   font-weight: 600;
@@ -437,10 +437,10 @@ body {
 .cake-btn { padding: 10px 22px; }
 .cake-hint { font-size: 0.78rem; color: var(--ink-muted); }
 
-/* Walking Dog & Cat */
+/* Walking Mascot Track */
 .duck-track {
   position: relative;
-  height: 76px;
+  height: 82px;
   margin-top: 10px;
   border-top: 1px dashed rgba(20, 40, 75, 0.14);
   overflow: visible;
@@ -448,7 +448,7 @@ body {
 
 .duck-walker {
   position: absolute;
-  bottom: 4px;
+  bottom: 6px;
   left: 12%;
   display: flex;
   flex-direction: column;
@@ -460,8 +460,8 @@ body {
 
 @keyframes duckPatrol {
   0%, 100% { left: 8%; transform: scaleX(1); }
-  45% { left: calc(92% - 76px); transform: scaleX(1); }
-  50% { left: calc(92% - 76px); transform: scaleX(-1); }
+  45% { left: calc(92% - 110px); transform: scaleX(1); }
+  50% { left: calc(92% - 110px); transform: scaleX(-1); }
   95% { left: 8%; transform: scaleX(-1); }
 }
 
@@ -476,9 +476,20 @@ body {
 }
 
 .walker-duo {
-  font-size: 2rem;
   display: inline-flex;
-  gap: 2px;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.7rem;
+}
+
+.walker-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px;
+  box-shadow: 0 4px 10px rgba(20, 40, 75, 0.16);
 }
 
 @keyframes duckWaddle {
@@ -498,7 +509,7 @@ body {
 
 .duck-speech {
   position: absolute;
-  bottom: 54px;
+  bottom: 58px;
   left: 50%;
   transform: translateX(-50%) scale(0.95);
   background: var(--ink);
