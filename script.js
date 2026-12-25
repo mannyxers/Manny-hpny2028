@@ -236,15 +236,15 @@ if (fireworkBtn) {
 }
 
 /* =====================================================================
-   Part 1C: Walking / Clickable Dog
+   Part 1C: Walking / Clickable Mascot
    ===================================================================== */
 const duckWalker = document.getElementById("duckWalker");
 const duckBtn = document.getElementById("duckBtn");
 const duckSpeech = document.getElementById("duckSpeech");
 const duckMessages = [
-  "โฮ่ง! HPNY 2027 💙",
+  "HPNY 2027 💙",
   "ขอให้ Manny xers ปังๆ ทั้งปี!",
-  "ทีมสีน้ำเงินรายงานตัว 🐶",
+  "ส่งท้ายปีนี้มีอะไรอยากบอกแมนนี่มั้ย 💙",
   "สตรีมสนุก คนดูรักเยอะๆ น้า ✨",
   "ส่งหัวใจฟ้าให้รัวๆ 💙"
 ];
