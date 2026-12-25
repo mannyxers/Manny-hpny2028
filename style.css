@@ -441,7 +441,7 @@ body {
 .duck-track {
   position: relative;
   width: 100%;
-  height: 86px;
+  height: 102px;
   margin-top: 14px;
   border-top: 1px dashed rgba(20, 40, 75, 0.14);
   overflow: hidden;
@@ -468,11 +468,11 @@ body {
     transform: scaleX(1);
   }
   45% {
-    left: calc(96% - 104px);
+    left: calc(96% - 124px);
     transform: scaleX(1);
   }
   50% {
-    left: calc(96% - 104px);
+    left: calc(96% - 124px);
     transform: scaleX(-1);
   }
   95% {
@@ -494,17 +494,17 @@ body {
 .walker-duo {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .walker-heart {
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
 .walker-img {
-  width: 44px;
-  height: 44px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   display: block;
   border-radius: 0;
@@ -531,7 +531,7 @@ body {
 
 .duck-speech {
   position: absolute;
-  bottom: 54px;
+  bottom: 68px;
   left: 50%;
   transform: translateX(-50%) scale(0.95);
   background: var(--ink);
