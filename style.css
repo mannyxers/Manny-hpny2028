@@ -440,8 +440,8 @@ body {
 /* Walking Mascot Track */
 .duck-track {
   position: relative;
-  height: 82px;
-  margin-top: 10px;
+  height: 70px;
+  margin-top: 12px;
   border-top: 1px dashed rgba(20, 40, 75, 0.14);
   overflow: visible;
 }
@@ -460,8 +460,8 @@ body {
 
 @keyframes duckPatrol {
   0%, 100% { left: 8%; transform: scaleX(1); }
-  45% { left: calc(92% - 110px); transform: scaleX(1); }
-  50% { left: calc(92% - 110px); transform: scaleX(-1); }
+  45% { left: calc(92% - 88px); transform: scaleX(1); }
+  50% { left: calc(92% - 88px); transform: scaleX(-1); }
   95% { left: 8%; transform: scaleX(-1); }
 }
 
@@ -478,18 +478,22 @@ body {
 .walker-duo {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 1.7rem;
+  gap: 4px;
+}
+
+.walker-heart {
+  font-size: 1.05rem;
+  line-height: 1;
 }
 
 .walker-img {
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 2px;
-  box-shadow: 0 4px 10px rgba(20, 40, 75, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 1px;
+  box-shadow: 0 3px 8px rgba(20, 40, 75, 0.16);
 }
 
 @keyframes duckWaddle {
@@ -509,7 +513,7 @@ body {
 
 .duck-speech {
   position: absolute;
-  bottom: 58px;
+  bottom: 44px;
   left: 50%;
   transform: translateX(-50%) scale(0.95);
   background: var(--ink);
